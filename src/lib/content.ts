@@ -25,13 +25,30 @@ export const profile = {
   tools: ["Figma", "Premiere Pro", "After Effects", "Claude", "Antigravity"],
 };
 
-/** The Figma listed these four socials without URLs — replace the `href`s. */
-export const socials = [
-  { label: "github", href: "https://github.com/", todo: true },
-  { label: "twitter", href: "https://x.com/", todo: true },
-  { label: "instagram", href: "https://instagram.com/", todo: true },
-  { label: "discord", href: "https://discord.com/", todo: true },
-] as const;
+export type SocialLink = {
+  label: string;
+  handle: string;
+  href?: string;
+  copyValue?: string;
+};
+
+export const socials: SocialLink[] = [
+  {
+    label: "github",
+    handle: "@XaveirXracist",
+    href: "https://github.com/XaveirXracist",
+  },
+  {
+    label: "instagram",
+    handle: "@xav.eirrr",
+    href: "https://instagram.com/xav.eirrr",
+  },
+  {
+    label: "discord",
+    handle: "myth.9444",
+    copyValue: "myth.9444",
+  },
+];
 
 export type Project = {
   index: string;

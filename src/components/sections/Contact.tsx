@@ -19,6 +19,7 @@ import Magnetic from "@/components/cursor/Magnetic";
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
+  const [copiedSocial, setCopiedSocial] = useState<string | null>(null);
 
   useDoodleReactivity(root, 180);
 
@@ -50,6 +51,17 @@ export default function Contact() {
       setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${profile.contactEmail}`;
+    }
+  };
+
+  const copySocialHandle = async (label: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedSocial(label);
+      setTimeout(() => setCopiedSocial((cur) => (cur === label ? null : cur)), 2000);
+    } catch {
+      setCopiedSocial(label);
+      setTimeout(() => setCopiedSocial((cur) => (cur === label ? null : cur)), 2000);
     }
   };
 
@@ -198,25 +210,54 @@ export default function Contact() {
             >
               social
             </h3>
-            <ul className="mt-5 flex flex-col gap-3">
+            <ul className="mt-5 flex flex-col gap-3.5">
               {socials.map((s) => (
                 <li key={s.label}>
                   <Magnetic strength={0.3} radius={18}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 font-serif text-[26px] leading-tight text-white/90 transition-colors hover:text-lavender md:text-[30px]"
-                      data-cursor="link"
-                    >
-                      <span className="transition-transform duration-300 group-hover:translate-x-1">
-                        {s.label}
-                      </span>
-                      <ArrowUpRight
-                        className="h-4 w-4 opacity-50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
-                        strokeWidth={1.75}
-                      />
-                    </a>
+                    {s.href ? (
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-baseline gap-2.5 font-serif text-[26px] leading-tight text-white/90 transition-colors hover:text-lavender md:text-[30px]"
+                        data-cursor="link"
+                      >
+                        <span className="transition-transform duration-300 group-hover:translate-x-1">
+                          {s.label}
+                        </span>
+                        <span className="font-sans text-[12px] text-white/50 transition-colors group-hover:text-lavender/90">
+                          {s.handle}
+                        </span>
+                        <ArrowUpRight
+                          className="h-4 w-4 self-center opacity-50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                          strokeWidth={1.75}
+                        />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => s.copyValue && copySocialHandle(s.label, s.copyValue)}
+                        className="group inline-flex items-baseline gap-2.5 font-serif text-[26px] leading-tight text-white/90 transition-colors hover:text-lavender md:text-[30px]"
+                        data-cursor="link"
+                        data-cursor-label={copiedSocial === s.label ? "copied" : "copy"}
+                        aria-label={`Copy ${s.label} handle ${s.handle}`}
+                      >
+                        <span className="transition-transform duration-300 group-hover:translate-x-1">
+                          {s.label}
+                        </span>
+                        <span className="font-sans text-[12px] text-lavender/85">
+                          {copiedSocial === s.label ? "copied ✦" : s.handle}
+                        </span>
+                        {copiedSocial === s.label ? (
+                          <Check className="h-4 w-4 self-center text-lavender" strokeWidth={2} />
+                        ) : (
+                          <Copy
+                            className="h-3.5 w-3.5 self-center opacity-50 transition-opacity group-hover:opacity-100"
+                            strokeWidth={1.75}
+                          />
+                        )}
+                      </button>
+                    )}
                   </Magnetic>
                 </li>
               ))}
