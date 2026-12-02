@@ -39,6 +39,7 @@ const caveat = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Lucky Sain — xaveirr · Multidisciplinary Creator",
   description:
     "Designer, video editor and vibe coder. The interactive portfolio of Lucky Sain (xaveirr).",

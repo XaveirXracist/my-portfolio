@@ -132,7 +132,10 @@ export default function Loader({ onReveal, onDone }: { onReveal: () => void; onD
       document.fonts?.ready.then(() => bump(0.3));
       if (document.readyState === "complete") bump(0.3);
       else window.addEventListener("load", () => bump(0.3), { once: true });
-      fetch("/models/lucky.glb").then(() => bump(0.3)).catch(() => bump(0.3));
+      const img = new Image();
+      img.onload = () => bump(0.3);
+      img.onerror = () => bump(0.3);
+      img.src = "/images/lucky-portrait.png";
       const prog = { v: 0 };
       let finished = false;
 

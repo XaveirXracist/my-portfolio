@@ -21,11 +21,13 @@ export default function Nav({ visible }: { visible: boolean }) {
   const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const last = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
+      setScrolled(y > 32);
       setHidden(y > 240 && y > last.current + 4);
       if (y < last.current - 4) setHidden(false);
       last.current = y;
@@ -54,19 +56,23 @@ export default function Nav({ visible }: { visible: boolean }) {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: visible && !hidden ? 0 : -110, opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="section-pad fixed inset-x-0 top-0 z-[90] flex items-center justify-between py-5 md:py-7"
+      className={`section-pad fixed inset-x-0 top-0 z-[90] flex items-center justify-between transition-colors duration-300 ${
+        scrolled
+          ? "border-b border-white/15 bg-[#20123d]/65 py-3.5 backdrop-blur-xl md:py-4"
+          : "py-5 md:py-7"
+      }`}
     >
       <div className="flex items-center gap-4 md:gap-10">
         <button
           onClick={() => go("#top")}
-          className="group relative font-sans text-[15px] tracking-wide text-white"
+          className="group relative overflow-hidden py-0.5 font-sans text-[15px] tracking-wide text-white"
           data-cursor-label="top"
           aria-label="Back to top"
         >
-          <span className="inline-block transition-transform duration-500 group-hover:-translate-y-full group-hover:opacity-0">
+          <span className="block transition-transform duration-500 group-hover:-translate-y-full group-hover:opacity-0">
             {profile.handle}
           </span>
-          <span className="font-pixel absolute left-0 top-full text-[20px] leading-none text-lavender transition-transform duration-500 group-hover:-translate-y-[118%]">
+          <span className="font-pixel absolute inset-x-0 top-full block text-[20px] leading-none text-lavender transition-transform duration-500 group-hover:-translate-y-[105%]">
             {profile.handle}
           </span>
         </button>

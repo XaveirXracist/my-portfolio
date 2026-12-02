@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 /**
  * A tiny global pointer store. Updated once per pointer event and read inside
@@ -73,11 +73,15 @@ export function useIsMobile() {
   return useMediaQuery("(max-width: 767px)");
 }
 
-/** Becomes true once on the client after mount. */
+const noopSubscribe = () => () => {};
+
+/** Becomes true once on the client after hydration. */
 export function useMounted() {
-  const [m, setM] = useState(false);
-  useEffect(() => setM(true), []);
-  return m;
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
 }
 
 export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
