@@ -104,6 +104,19 @@ export const projects: Project[] = [
     orientation: "portrait",
     accent: "#e5373a",
   },
+  {
+    index: "04",
+    title: "life os",
+    category: "personal productivity web app",
+    description:
+      "Life OS — a calm, local-first personal space built from my own Figma design. Daily tasks, synchronized calendar, progress tracker, 9 PM journal, offline IndexedDB storage and interactive companions.",
+    tools: ["react", "typescript", "indexeddb", "figma", "vite"],
+    image: "/images/work/life-os-app.jpg",
+    imageAlt: "Life OS personal web app home dashboard in warm espresso and cream tones",
+    orientation: "landscape",
+    href: "https://life-os-xaveirr.vercel.app",
+    accent: "#c9b486",
+  },
 ];
 
 export type Milestone = {
